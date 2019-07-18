@@ -7,9 +7,9 @@ Import the library in your sketch:
 
 The library includes the following constants, that corresponds to Exo Sense MKR's pins (inputs/outputs) and internal resources:
 ```
-DI1     DI2     digital input
+DI1     DI2     external digital inputs
 
-OC1             open collector output
+OC1             external open collector output
 
 BUZZER          internal buzzer  
 
@@ -17,6 +17,12 @@ SOUND           internal sound level meter
 ```
 
 Following are the available methods:
+
+### begin
+```C++
+ExoSenseMKR.begin(void)
+```
+This method must be called into the setup, it initialize the [wire](https://www.arduino.cc/en/reference/wire) interface and the [ExoBme680 class](ExoBme680).
 
 ### read
 ```C++
