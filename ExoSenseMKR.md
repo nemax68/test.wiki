@@ -92,9 +92,9 @@ The `callback` parameter must point to a void function accepting two parameters:
 ```C++
 void myCallback(void)
 ```
-based on measure_type value:
+based on measure_type `value`:
 
-MEASURE_SINGLE
+*MEASURE_SINGLE*
 
 This function will be called only one time, and parameter `time` is the time to wait for measure (in millisec)
 
@@ -102,7 +102,7 @@ This function will be called only one time, and parameter `time` is the time to 
 
 This function will be called continuosly with time period equal to the parameter `time`
 
-The parameter device (*BME680* or *OPT3001*) target the sensor.
+The parameter `device` (*BME680* or *OPT3001*) target the sensor.
 
 ### linkDiDo
 ```C++
