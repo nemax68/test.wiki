@@ -24,7 +24,7 @@ ExoSenseMKR.begin(void)
 ```
 This method must be called into the setup, it initialize the [wire](https://www.arduino.cc/en/reference/wire) interface and the internal classes:
 
-    bme : [ExoBme680](ExoBme680).
+bme : [ExoBme680](ExoBme680).
 
 ### read
 ```C++
