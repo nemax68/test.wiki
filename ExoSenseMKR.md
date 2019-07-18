@@ -42,54 +42,55 @@ ExoSenseMKR.sound(void)
 ```
 This method return the sound level meter (12 bit 0-4095 value).
 
-
 ### soundAvg
 ```C++
 ExoSenseMKR.soundAvg(void)
 ```
 This method return the average sound level meter (12 bit 0-4095 value).
 
-
-### readAnalogAvg
-```C++
-Iono.readAnalogAvg(uint8_t pin, int n)
-```
-This method returns the average of `n` subsequent readings on the specified analog input.
-
-
-
-
 ### subscribeDigital
 ```C++
-Iono.subscribeDigital(uint8_t pin, unsigned long stableTime, Callback *callback);
+ExoSenseMKR.subscribeDigital(uint8_t pin, unsigned long stableTime, Callback *callback);
 ```
 This method can be used to attach a callback method to the change of state of a digital input.
 
-The `callback` parameter must point to a void function accepting two parameters: a uint8_t and a float; for instance:
+The `callback` parameter must point to a void function accepting two parameters: a uint8_t and a int; for instance:
 ```C++
-void myCallback(uint8_t pin, float value)
+void myCallback(uint8_t pin, int value)
 ```
 This function will be called every time the specified pin changes state and maintains such state at least for a time equal to the `stableTime` parameter, in milliseconds.
 The parameters passed to the callback function will correspond to the monitored pin and the value that triggered the call.
 
-### subscribeAnalog
+### subscribeSound
 ```C++
-Iono.subscribeAnalog(uint8_t pin, unsigned long stableTime, float minVariation, Callback *callback)
+ExoSenseMKR.subscribeSound(uint8_t pin, unsigned long stableTime, int minVariation, Callback *callback)
 ```
-This method can be used to attach a callback method to the change of state of an analog input.
+This method can be used to attach a callback method to the change of state of sound level meter.
 
-The `callback` parameter must point to a void function accepting two parameters: a uint8_t and a float; for instance:
+The `callback` parameter must point to a void function accepting two parameters: a uint8_t and a int; for instance:
 ```C++
-void myCallback(uint8_t pin, float value)
+void myCallback(uint8_t pin, int value)
 ```
-This function will be called every time the specified pin changes value of an amount equal or bigger than the `minVariation` parameter and maintains such difference at least for a time equal to the `stableTime` parameter, in milliseconds.
-The parameters passed to the callback function will correspond to the monitored pin and the value that triggered the call.
+This function will be called every time the sound level changes value of an amount equal or bigger than the `minVariation` parameter and maintains such difference at least for a time equal to the `stableTime` parameter, in milliseconds.
+The parameters passed to the callback function will correspond to the value that triggered the call.
+
+### subscribeMeasure
+```C++
+ExoSenseMKR.subscribeMeasure(unsigned long time, enum measure_type type, uint8_t device, CallbackMs *callback)
+```
+This method can be used to attach a callback method to a device measure.
+
+The `callback` parameter must point to a void function accepting two parameters: a uint8_t and a int; for instance:
+```C++
+void myCallback(void)
+```
+based on measure_type value (MEASURE_SINGLE or MEASURE_CONTINUE) this function will be called only one time after parameter time value (millisec) or continuosly with time period with a measure ready from the selected device (BME680 or OPT3001).
 
 ### linkDiDo
 ```C++
-Iono.linkDiDo(uint8_t dix, uint8_t dox, uint8_t mode, unsigned long stableTime)
+ExoSenseMKR.linkDiDo(uint8_t dix, uint8_t dox, uint8_t mode, unsigned long stableTime)
 ```
-This function can be used to link the state of a digital input (`DI1`...`DI6`) to a relay output (`DO1`...`DO6`).    
+This function can be used to link the state of a digital input (`DI1` or `DI2`) to a output (`OC1` or `BUZZER`).    
 
 The `mode` parameter can be set to:    
 `LINK_FOLLOW`: to have the relay closed when the input is high and open when low    
@@ -102,27 +103,24 @@ The `stableTime` parameter specifies the minimum time (in millisecond) the input
 
 **N.B.** This function can be used in combination with `subscribeDigital()`, but the `stableTime` parameters must be set to the same value.
 
-
-
 ### flip
 ```C++
-Iono.flip(uint8_t pin)
+ExoSenseMKR.flip(uint8_t pin)
 ```
-This method switches the state of the specified digital output pin (i.e. `DO1`...`DO6`).
+This method switches the state of the specified digital output pin (i.e. `OC1` or `BUZZER`).
 
 
 ### process
 ```C++
-Iono.process()
+ExoSenseMKR.process()
 ```
-This method must be called periodically (inside the `loop()` function) if `subscribeDigital()`, `subscribeAnalog()` or `linkDiDo()` are used.
+This method must be called periodically (inside the `loop()` function) if `subscribeDigital()`, `subscribeSound()`, `subscribeMeasure()` or `linkDiDo()` are used.
 
 This method checks the inputs and calls the callback functions and performs the relay actions if required.
 
 ## Examples
 The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *Iono*.
 
-- [Glow](../blob/master/Iono/examples/Glow/Glow.ino) shows how to control the analog output, making the LED glow;
-- [ShaveAndAHaircut](../blob/master/Iono/examples/ShaveAndAHaircut/ShaveAndAHaircut.ino) shows how to play some music with Iono's relays;
-- [Subscribe](../blob/master/Iono/examples/Subscribe/Subscribe.ino) shows how to use the subscribe methods to monitor inputs;
-- [Link](../blob/master/Iono/examples/Link/Link.ino) shows how to use the linkDiDo function.
+- [Port](../blob/master/exo-sense-MKR/examples/Port/Port.ino) shows how to control the digital port with subscribeDigital and linkDiDo methods;
+- [link](../blob/master/exo-sense-MKR/examples/Link/Link.ino) shows how to use the linkDiDo method;
+- [Sound](../blob/master/exo-sense-MKR/examples/Sound/Sound.ino) shows how to use the sound and soundAvg function.
