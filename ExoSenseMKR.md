@@ -1,4 +1,4 @@
-This library provides simple functions to monitor and control Exo Sense MKR's I/Os and environment data sensors.
+This library provides simple functions to monitor and control Exo Sense MKR's I/Os, internal resources and environment data sensors.
 
 Import the library in your sketch:
 ```C++
