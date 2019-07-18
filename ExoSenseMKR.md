@@ -52,9 +52,9 @@ This method return the sound level meter (12 bit 0-4095 value).
 
 ### soundAvg
 ```C++
-ExoSenseMKR.soundAvg(void)
+ExoSenseMKR.soundAvg(int n)
 ```
-This method return the average sound level meter (12 bit 0-4095 value).
+This method return the n samples average sound level meter (12 bit 0-4095 value).
 
 ### subscribeDigital
 ```C++
