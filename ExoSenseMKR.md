@@ -88,7 +88,7 @@ ExoSenseMKR.subscribeMeasure(unsigned long time, enum measure_type type, uint8_t
 ```
 This method can be used to attach a callback method to a device measure.
 
-The `callback` parameter must point to a void function accepting two parameters: a uint8_t and a int; for instance:
+The `callback` parameter must point to a void function:
 ```C++
 void myCallback(void)
 ```
