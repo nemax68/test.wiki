@@ -22,7 +22,7 @@ Following are the available methods:
 ```C++
 ExoSenseMKR.begin(void)
 ```
-This method must be called into the setup, it initialize the [wire](https://www.arduino.cc/en/reference/wire) interface and the internal class:
+This method must be called inside the `setup()` function, it initialize the [wire](https://www.arduino.cc/en/reference/wire) interface and the internal class:
 
 bme : [ExoBme680](ExoBme680).
 

@@ -90,4 +90,4 @@ This method can be used to define the desired heat temperature (heaterTemp) in d
 ## Examples
 The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *ExoBmp680*.
 
-- [Bmp680](../blob/master/exo-sense-MKR/examples/Poll/Poll.ino) shows how to get BMP680 value with th polling method
+- [Bmp680](../blob/master/exo-sense-MKR/examples/Poll/Poll.ino) shows how to get BMP680 value with the polling method
