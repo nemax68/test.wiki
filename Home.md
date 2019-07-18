@@ -1,9 +1,8 @@
 # ![iono](https://www.sferalabs.cc/wp-content/uploads/iono.600-300x88.png)
 
 This repository includes a set of Arduino libraries and examples to be used with Exo Sense MKR.  
-For more details about Iono visit:    
-https://www.sferalabs.cc/iono-arduino/    
-https://www.sferalabs.cc/iono-mkr/
+For more details about Exo Sense visit:    
+https://www.sferalabs.cc/exo/
 
 To install these libraries in your Arduino IDE (version 1.6.0 or newer):
 - Download the [latest release](../releases/latest) and unzip it
