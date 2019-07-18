@@ -1,38 +1,54 @@
-This library provides simple functions to monitor and control Iono's I/Os.
+This library provides simple functions to monitor and control Exo Sense MKR's I/Os and environment data sensors.
 
 Import the library in your sketch:
 ```C++
-#include <Iono.h>
+#include <ExoSenseMKR.h>
 ```
 
-The library includes the following constants, that corresponds to Iono's pins (inputs/outputs):
+The library includes the following constants, that corresponds to Exo Sense MKR's pins (inputs/outputs) and internal resources:
 ```
-DO1     DO2     DO3     DO4     DO5     DO6
+DI1     DI2     digital input
 
-DI1     AV1     AI1
+OC1             open collector output
 
-DI2     AV2     AI2
+BUZZER          internal buzzer  
 
-DI3     AV3     AI3
-
-DI4     AV4     AI4
-
-DI5     DI6     AO1
+SOUND           internal sound level meter
 ```
-
-On Iono MKR `PIN_TXEN` is defined as Arduino's pin 4, which is used as TX enable for RS-485 communication.
 
 Following are the available methods:
 
 ### read
 ```C++
-Iono.read(uint8_t pin)
+ExoSenseMKR.read(uint8_t pin)
 ```
-This method returns the value read from the specified pin.
-If the specified pin is digital (i.e. `DO1`...`DO6`, `DI1`...`DI6`) the returned value can be `HIGH` or `LOW`.
-If the specified pin is an analog voltage (i.e. `AV1`...`AV4`) the returned value is a float ranging from 0.0 to 10.0 (30.0 for Iono MKR).
-If the specified pin is an analog current (i.e. `AI1`...`AI4`) the returned value is a float ranging from 0.0 to 20.0 (25.0 for Iono MKR).
-If the specified pin is `AO1`, the returned value is a float ranging from 0.0 to 10.0.
+This method returns the value read from the specified pin (DI1 or DI2).
+
+### write
+```C++
+ExoSenseMKR.write(uint8_t pin, uint8_t value)
+```
+This method writes the passed value to the specified pin (OC1) or resource(BUZZER).
+
+### buzzer
+```C++
+ExoSenseMKR.buzzer(uint8_t value)
+```
+This method enable/disable directly the internal buzzer (value=0 --> buzzer silent, value=1 --> buzzer sound).
+
+### sound
+```C++
+ExoSenseMKR.sound(void)
+```
+This method return the sound level meter (12 bit 0-4095 value).
+
+
+### soundAvg
+```C++
+ExoSenseMKR.soundAvg(void)
+```
+This method return the average sound level meter (12 bit 0-4095 value).
+
 
 ### readAnalogAvg
 ```C++
@@ -40,25 +56,8 @@ Iono.readAnalogAvg(uint8_t pin, int n)
 ```
 This method returns the average of `n` subsequent readings on the specified analog input.
 
-### setBYP
-```C++
-setBYP(uint8_t pin, bool value)
-```
-This function is only available and needed on Iono MKR, when using DI5 or DI6 as TTL line. Call this function in `setup()` and set `value` to `true` when the input is used as TTL (jumper in BYP position).
 
-### write
-```C++
-Iono.write(uint8_t pin, float value)
-```
-This method writes the passed value to the specified pin.
-If the specified pin is a digital output (i.e. `DO1`...`DO6`) the accepted values are `HIGH` or `LOW`.
-If the specified pin is `AO1` the accepted values ranges from 0.0 to 10.0
 
-### flip
-```C++
-Iono.flip(uint8_t pin)
-```
-This method switches the state of the specified digital output pin (i.e. `DO1`...`DO6`).
 
 ### subscribeDigital
 ```C++
@@ -102,6 +101,15 @@ The `mode` parameter can be set to:
 The `stableTime` parameter specifies the minimum time (in millisecond) the input must maintain its state before the command is performed on the relay (debounce filter).
 
 **N.B.** This function can be used in combination with `subscribeDigital()`, but the `stableTime` parameters must be set to the same value.
+
+
+
+### flip
+```C++
+Iono.flip(uint8_t pin)
+```
+This method switches the state of the specified digital output pin (i.e. `DO1`...`DO6`).
+
 
 ### process
 ```C++
