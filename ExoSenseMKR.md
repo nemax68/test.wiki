@@ -80,7 +80,7 @@ The `callback` parameter must point to a void function accepting two parameters:
 void myCallback(uint8_t pin, int value)
 ```
 This function will be called every time the sound level changes value of an amount equal or bigger than the `minVariation` parameter and maintains such difference at least for a time equal to the `stableTime` parameter, in milliseconds.
-The parameters passed to the callback function will correspond to the value that triggered the call.
+The 2nd parameter passed to the callback function will correspond to the value that triggered the call, the 1st parameter is fixed (SOUND input pin).
 
 ### subscribeMeasure
 ```C++
