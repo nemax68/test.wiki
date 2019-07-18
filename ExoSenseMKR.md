@@ -22,7 +22,7 @@ Following are the available methods:
 ```C++
 ExoSenseMKR.begin(void)
 ```
-This method must be called into the setup, it initialize the [wire](https://www.arduino.cc/en/reference/wire) interface and the internal classes:
+This method must be called into the setup, it initialize the [wire](https://www.arduino.cc/en/reference/wire) interface and the internal class:
 
 bme : [ExoBme680](ExoBme680).
 
@@ -127,8 +127,9 @@ This method must be called periodically (inside the `loop()` function) if `subsc
 This method checks the inputs and calls the callback functions and performs the relay actions if required.
 
 ## Examples
-The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *Iono*.
+The library folder includes some examples that can be opened directly from the Arduino IDE menu *File* > *Examples* > *ExoSenseMKR*.
 
 - [Port](../blob/master/exo-sense-MKR/examples/Port/Port.ino) shows how to control the digital port with subscribeDigital and linkDiDo methods;
 - [link](../blob/master/exo-sense-MKR/examples/Link/Link.ino) shows how to use the linkDiDo method;
 - [Sound](../blob/master/exo-sense-MKR/examples/Sound/Sound.ino) shows how to use the sound and soundAvg function.
+- [Poll](../blob/master/exo-sense-MKR/examples/Poll/Poll.ino) shows how to get BMP680 value with the callback method
