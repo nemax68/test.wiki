@@ -7,7 +7,7 @@ https://www.sferalabs.cc/iono-mkr/
 
 To install these libraries in your Arduino IDE (version 1.6.0 or newer):
 - Download the [latest release](../releases/latest) and unzip it
-- Make sure the unzipped folder contains the library folders _Iono_, _IonoUDP_, _IonoWeb_, ...
+- Make sure the unzipped folder contains the library folders _ExoSenseMKR, _ExoBme680_, ...
 - Open the Arduino IDE
 - Go to the menu *Sketch* > *Include Library* > *Add .ZIP Library...*
 - You will be prompted to select the library to import; chose one of the library folders and repeat the import process for each library you want to import
