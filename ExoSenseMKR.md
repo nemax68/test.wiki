@@ -131,5 +131,5 @@ The library folder includes some examples that can be opened directly from the A
 
 - [Port](../blob/master/exo-sense-MKR/examples/Port/Port.ino) shows how to control the digital port with subscribeDigital and linkDiDo methods;
 - [link](../blob/master/exo-sense-MKR/examples/Link/Link.ino) shows how to use the linkDiDo method;
-- [Sound](../blob/master/exo-sense-MKR/examples/Sound/Sound.ino) shows how to use the sound and soundAvg function.
+- [Sound](../blob/master/exo-sense-MKR/examples/Sound/Sound.ino) shows how to use the sound, soundAvg and subscribeSound function.
 - [Poll](../blob/master/exo-sense-MKR/examples/Poll/Poll.ino) shows how to get BMP680 value with the callback method
